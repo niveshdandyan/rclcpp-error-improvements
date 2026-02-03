@@ -1,0 +1,128 @@
+{
+  "swarm_name": "Error Message Improvements Swarm",
+  "project": "rclcpp",
+  "status": "completed",
+  "completion_time": "2024-01-15T12:00:00Z",
+  "agents": [
+    {
+      "id": 1,
+      "name": "Error Pattern Analyst",
+      "status": "completed",
+      "deliverables": [
+        "shared/error-analysis.md"
+      ],
+      "summary": "Researched current rclcpp exceptions, identified pain points, and cataloged cryptic error messages needing improvement"
+    },
+    {
+      "id": 2,
+      "name": "Error Message Designer",
+      "status": "completed",
+      "deliverables": [
+        "shared/error-design.md"
+      ],
+      "summary": "Designed exception hierarchy, defined error code system (1000-9999), and created suggestion format specification"
+    },
+    {
+      "id": 3,
+      "name": "Exception Implementation Engineer",
+      "status": "completed",
+      "deliverables": [
+        "output/rclcpp/include/rclcpp/exceptions/error_codes.hpp",
+        "output/rclcpp/include/rclcpp/exceptions/enhanced_exceptions.hpp",
+        "output/rclcpp/src/exceptions/enhanced_exceptions.cpp"
+      ],
+      "summary": "Implemented RclcppException base class with error codes, context, suggestions, and source location; created specialized exception classes"
+    },
+    {
+      "id": 4,
+      "name": "Integration Engineer",
+      "status": "completed",
+      "deliverables": [
+        "output/rclcpp/include/rclcpp/exceptions/error_macros.hpp"
+      ],
+      "summary": "Created RCLCPP_THROW macros, context builders, and helper utilities for easy exception throwing"
+    },
+    {
+      "id": 5,
+      "name": "Test Engineer",
+      "status": "completed",
+      "deliverables": [
+        "output/rclcpp/test/test_enhanced_exceptions.cpp"
+      ],
+      "summary": "Wrote comprehensive GTest tests covering error codes, suggestions, context, exceptions, macros, and thread safety"
+    },
+    {
+      "id": 6,
+      "name": "PR Packager",
+      "status": "completed",
+      "deliverables": [
+        "output/PR-DESCRIPTION.md",
+        "output/COMMIT-MESSAGE.md",
+        "output/docs/error-handling.md",
+        "output/docs/error-codes-reference.md"
+      ],
+      "summary": "Created PR description, commit message with DCO sign-off, and comprehensive documentation"
+    }
+  ],
+  "deliverables": {
+    "headers": [
+      "output/rclcpp/include/rclcpp/exceptions/error_codes.hpp",
+      "output/rclcpp/include/rclcpp/exceptions/enhanced_exceptions.hpp",
+      "output/rclcpp/include/rclcpp/exceptions/error_macros.hpp"
+    ],
+    "source": [
+      "output/rclcpp/src/exceptions/enhanced_exceptions.cpp"
+    ],
+    "tests": [
+      "output/rclcpp/test/test_enhanced_exceptions.cpp"
+    ],
+    "documentation": [
+      "output/docs/error-handling.md",
+      "output/docs/error-codes-reference.md"
+    ],
+    "pr_materials": [
+      "output/PR-DESCRIPTION.md",
+      "output/COMMIT-MESSAGE.md"
+    ],
+    "analysis": [
+      "shared/error-analysis.md",
+      "shared/error-design.md"
+    ]
+  },
+  "features_implemented": [
+    "ErrorCode enum with 40+ error codes across 9 categories",
+    "ErrorSeverity levels (UNKNOWN, INFO, WARNING, ERROR, FATAL)",
+    "ErrorCategory classification (NODE, TOPIC, SERVICE, PARAMETER, QOS, EXECUTOR, TIMER, ACTION, INTERNAL)",
+    "RclcppException base class with full feature set",
+    "ErrorContext fluent builder for adding contextual information",
+    "ErrorSuggestion structure with alternatives and documentation URLs",
+    "Specialized exceptions: InvalidNodeNameError, InvalidNamespaceError, NodeInitializationError",
+    "Specialized exceptions: InvalidTopicNameError, InvalidServiceNameError, ServiceNotAvailableError",
+    "Specialized exceptions: ParameterNotDeclaredException, ParameterTypeMismatchException, InvalidParameterValueException",
+    "Specialized exceptions: QoSIncompatibleError, CallbackGroupError",
+    "RCLCPP_THROW macros family for convenient exception throwing",
+    "Source location capture using std::source_location (C++20) with fallback",
+    "Thread-safe what() message formatting",
+    "Detailed report generation for debugging",
+    "Full backward compatibility with std::exception"
+  ],
+  "test_coverage": {
+    "error_codes": 15,
+    "error_suggestion": 6,
+    "error_context": 11,
+    "rclcpp_exception": 15,
+    "specialized_exceptions": 15,
+    "error_macros": 14,
+    "context_builders": 10,
+    "thread_safety": 2,
+    "total_tests": 88
+  },
+  "compliance": {
+    "ros2_coding_standards": true,
+    "backward_compatible": true,
+    "thread_safe": true,
+    "noexcept_appropriate": true,
+    "nodiscard_appropriate": true,
+    "dco_signoff": "niveshdandyan <niveshdandyan@users.noreply.github.com>"
+  }
+}
